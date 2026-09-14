@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Razorlyd</string>
+    <string name="title_activity_main">Razorlyd</string>
+    <string name="package_name">razor.lyd.dev</string>
+    <string name="custom_url_scheme">razor.lyd.dev</string>
+</resources>
