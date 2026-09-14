@@ -11,7 +11,7 @@ import BaseService from "@/shared/logic/service/base.service";
  * SQLite Entities
  */
 
-const DB_NAME = "quest";
+const DB_NAME = "razorlyd_test";
 
 const OP = GLOBAL_LOGGER.child("[SqliteService]")
 
