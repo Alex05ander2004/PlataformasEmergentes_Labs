@@ -1,0 +1,119 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--touch-target);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    /* Solo color y sombra: una transformación movería el resto del diseño. */
+    transition:
+        background-color var(--duration-fast) var(--ease),
+        border-color var(--duration-fast) var(--ease),
+        color var(--duration-fast) var(--ease),
+        box-shadow var(--duration-fast) var(--ease);
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.block {
+    width: 100%;
+}
+
+/* ── Variantes ─────────────────────────────────────────────────────────── */
+
+.primary {
+    background: var(--primary);
+    color: var(--primary-ink);
+    box-shadow: var(--shadow-sm);
+}
+
+.primary:hover:not(:disabled) {
+    background: var(--primary-strong);
+    box-shadow: var(--shadow);
+}
+
+.accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow-sm);
+}
+
+.accent:hover:not(:disabled) {
+    filter: brightness(0.93);
+    box-shadow: var(--shadow);
+}
+
+.secondary {
+    background: var(--bg-elevated);
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+}
+
+.secondary:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--primary);
+}
+
+.ghost {
+    background: transparent;
+    color: var(--text);
+}
+
+.ghost:hover:not(:disabled) {
+    background: var(--surface-hover);
+}
+
+.danger {
+    background: var(--danger);
+    color: var(--danger-ink);
+}
+
+.danger:hover:not(:disabled) {
+    filter: brightness(0.92);
+}
+
+/* ── Tamaños ───────────────────────────────────────────────────────────── */
+
+.sm {
+    min-height: var(--touch-target);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.lg {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-lg);
+}
+
+/* Botón solo con icono: cuadrado y con el mismo objetivo táctil. */
+.icon {
+    padding: 0;
+    width: var(--touch-target);
+    min-width: var(--touch-target);
+}
+
+.spinner {
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: var(--radius-full);
+    animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

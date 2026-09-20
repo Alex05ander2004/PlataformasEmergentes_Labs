@@ -1,0 +1,77 @@
+.dialog {
+    width: min(100%, var(--app-max-width));
+    max-height: 88svh;
+    padding: 0;
+    margin: auto auto 0;
+    border: none;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--bg-elevated);
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+.dialog[open] {
+    animation: slide-up var(--duration) var(--ease);
+}
+
+@media (min-width: 640px) {
+    .dialog {
+        margin: auto;
+        border-radius: var(--radius-lg);
+    }
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 88svh;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-5) var(--space-3);
+}
+
+.body {
+    padding: 0 var(--space-5) var(--space-5);
+    overflow-y: auto;
+    /* Evita que el gesto de desplazamiento arrastre la página de fondo. */
+    overscroll-behavior: contain;
+}
+
+.footer {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    padding-bottom: max(var(--space-5), env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+}
+
+.footer > * {
+    flex: 1;
+}
+
+.message {
+    color: var(--text-muted);
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

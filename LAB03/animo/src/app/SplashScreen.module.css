@@ -1,0 +1,35 @@
+.screen {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+    background: var(--bg);
+}
+
+.pulse {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: var(--primary);
+    opacity: 0.85;
+    animation: breathe 2.4s var(--ease) infinite;
+}
+
+.text {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+@keyframes breathe {
+    0%,
+    100% {
+        transform: scale(0.72);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+}

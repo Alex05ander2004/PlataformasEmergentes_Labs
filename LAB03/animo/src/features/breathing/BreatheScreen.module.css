@@ -1,0 +1,109 @@
+.techniques {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.technique {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color var(--duration-fast) var(--ease),
+        background-color var(--duration-fast) var(--ease);
+}
+
+.technique:hover {
+    border-color: var(--primary);
+}
+
+.techniqueSelected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.techniqueHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    color: var(--primary-strong);
+}
+
+.techniqueName {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--text-strong);
+}
+
+.techniqueSummary {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.sliderRow {
+    margin-top: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+}
+
+.sliderLabel {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-strong);
+}
+
+.slider {
+    width: 100%;
+    /* Deja el objetivo táctil completo sobre el control deslizante. */
+    min-height: var(--touch-target);
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.hint {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.history {
+    display: flex;
+    flex-direction: column;
+}
+
+.historyRow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.history > li:last-child {
+    border-bottom: none;
+}
+
+.historyName {
+    font-weight: 600;
+    color: var(--text-strong);
+}
+
+.historyMeta {
+    grid-column: 1;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.historyDuration {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+}

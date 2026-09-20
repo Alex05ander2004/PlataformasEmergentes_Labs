@@ -1,0 +1,73 @@
+.wrapper {
+    width: 100%;
+}
+
+.chart {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.gridLine {
+    stroke: var(--border);
+    stroke-width: 1;
+}
+
+.axisLabel {
+    fill: var(--text-muted);
+    font-size: 9px;
+    font-family: var(--font-body);
+}
+
+.line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.area {
+    fill: var(--primary);
+    opacity: 0.12;
+}
+
+.point {
+    stroke: var(--bg-elevated);
+    stroke-width: 1.6;
+}
+
+/* Punto suelto: un día con datos entre dos huecos, que la línea no dibuja. */
+.isolated {
+    stroke-width: 2.2;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.table caption {
+    text-align: left;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-2);
+}
+
+.table th,
+.table td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.table th {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.toggle {
+    margin-top: var(--space-3);
+}
