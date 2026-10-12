@@ -1,30 +1,84 @@
 import type { ReactNode } from "react"
-import styles from "./Card.module.css"
- 
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native"
+import { fontSize, radius, spacing, useColors } from "@/app/theme/theme"
+
 interface CardProps {
     title?: string
     subtitle?: string
+    /** Contenido alineado a la derecha de la cabecera. */
     action?: ReactNode
+    /** Quita el relleno, para tarjetas que contienen una lista a sangre. */
     flush?: boolean
-    className?: string
+    style?: StyleProp<ViewStyle>
     children: ReactNode
 }
- 
-export function Card({ title, subtitle, action, flush, className, children }: CardProps) {
-    const classes = [styles.card, flush && styles.flush, className].filter(Boolean).join(" ")
- 
+
+export function Card({ title, subtitle, action, flush, style, children }: CardProps) {
+    const colors = useColors()
+
     return (
-        <section className={classes}>
+        <View
+            style={[
+                styles.card,
+                {
+                    backgroundColor: colors.bgElevated,
+                    borderColor: colors.border,
+                },
+                flush && styles.flush,
+                style,
+            ]}
+        >
             {(title || action) && (
-                <header className={styles.header}>
-                    <div>
-                        {title && <h2 className={styles.title}>{title}</h2>}
-                        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-                    </div>
+                <View style={[styles.header, flush && styles.headerPadded]}>
+                    <View style={styles.headerText}>
+                        {title && (
+                            <Text style={[styles.title, { color: colors.textStrong }]}>{title}</Text>
+                        )}
+                        {subtitle && (
+                            <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+                                {subtitle}
+                            </Text>
+                        )}
+                    </View>
                     {action}
-                </header>
+                </View>
             )}
             {children}
-        </section>
+        </View>
     )
 }
+
+const styles = StyleSheet.create({
+    card: {
+        borderWidth: 1,
+        borderRadius: radius.md,
+        padding: spacing.xl,
+    },
+    flush: {
+        padding: 0,
+        overflow: "hidden",
+    },
+    header: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: spacing.md,
+        marginBottom: spacing.lg,
+    },
+    headerPadded: {
+        padding: spacing.xl,
+        paddingBottom: 0,
+    },
+    headerText: {
+        flex: 1,
+        minWidth: 0,
+        gap: 2,
+    },
+    title: {
+        fontSize: fontSize.lg,
+        fontWeight: "600",
+    },
+    subtitle: {
+        fontSize: fontSize.sm,
+    },
+})

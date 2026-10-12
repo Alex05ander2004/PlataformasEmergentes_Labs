@@ -1,5 +1,3 @@
-import StartableEvent from "../events/startable";
- 
-export default class BaseService extends StartableEvent {
- 
-}
+import StartableEvent from "../events/startable"
+
+export default class BaseService extends StartableEvent {}

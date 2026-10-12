@@ -11,13 +11,13 @@ import {
     type SettingsState,
     type ThemePreference,
 } from "./settings.types"
- 
+
 const OP = GLOBAL_LOGGER.child("[SettingsProvider]")
- 
+
 export function SettingsProvider({ children }: { children: ReactNode }) {
     const [state, setState] = useState<SettingsState>(DEFAULT_SETTINGS)
     const [loaded, setLoaded] = useState(false)
- 
+
     const reload = useCallback(async () => {
         try {
             const [disclaimerAccepted, reminder, pin, theme] = await Promise.all([
@@ -33,11 +33,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
             setLoaded(true)
         }
     }, [])
- 
+
     useOnStart(SETTINGS_REPO, () => {
         void reload()
     })
- 
+
+    /** Escribe en la base y refleja el cambio en memoria sin releer todo. */
     const persist = useCallback(
         async <K extends keyof SettingsState>(key: string, field: K, value: SettingsState[K]) => {
             await SETTINGS_REPO.write(key, value)
@@ -45,7 +46,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         },
         [],
     )
- 
+
     const api = useMemo<SettingsApi>(
         () => ({
             ...state,
@@ -58,6 +59,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         }),
         [state, loaded, persist, reload],
     )
- 
+
     return <SettingsContext value={api}>{children}</SettingsContext>
 }

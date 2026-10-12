@@ -1,47 +1,17 @@
-import { Column, Entity, Index } from "typeorm/browser"
-import { BaseEntity } from "@/packages/sqlite/base/base.entity"
- 
+/** Técnicas incluidas en el MVP (tabla 5 del informe). */
 export type BreathingTechniqueId = "box" | "cyclic-sigh"
- 
-@Entity({ name: "breathing_session" })
-export class BreathingSession extends BaseEntity {
- 
-    @Index()
-    @Column({
-        name: "started_at",
-        type: "datetime",
-        nullable: false,
-    })
+
+/** Sesión de respiración guiada guardada en SQLite nativo. */
+export class BreathingSession {
+    id!: string
     startedAt!: Date
- 
-    @Column({
-        name: "technique",
-        type: "varchar",
-        length: 32,
-        nullable: false,
-    })
     technique!: BreathingTechniqueId
- 
-    @Column({
-        name: "planned_seconds",
-        type: "integer",
-        nullable: false,
-    })
+    /** RF10: duración planificada en segundos (60, 180 o 300). */
     plannedSeconds!: number
- 
-    @Column({
-        name: "elapsed_seconds",
-        type: "integer",
-        nullable: false,
-        default: 0,
-    })
+    /** Segundos realmente transcurridos, medidos con marcas de tiempo. */
     elapsedSeconds!: number
- 
-    @Column({
-        name: "completed",
-        type: "boolean",
-        nullable: false,
-        default: false,
-    })
+    /** RF11: solo las sesiones completadas se muestran en el historial. */
     completed!: boolean
+    createdAt!: Date
+    updatedAt!: Date
 }
