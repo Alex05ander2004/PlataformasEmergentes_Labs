@@ -1,0 +1,156 @@
+{
+  "homeit": {
+    "homes": {
+      "home_demo": {
+        "members": {
+          "REPLACE_WITH_ADMIN_ANON_UID": {
+            "role": "admin",
+            "displayName": "Administrador Hogar Demo",
+            "createdAt": 1764300000000
+          },
+          "REPLACE_WITH_NODE_ENERGY_UID": {
+            "role": "node_energy",
+            "displayName": "Nodo Energético Wokwi",
+            "createdAt": 1764300000000
+          },
+          "REPLACE_WITH_NODE_GATEWAY_UID": {
+            "role": "node_gateway",
+            "displayName": "Nodo Gateway Wokwi",
+            "createdAt": 1764300000000
+          }
+        },
+        "configuration": {
+          "homeName": "Hogar Demo HomeIT",
+          "telemetryIntervalMs": 3000,
+          "commandPollIntervalMs": 2000,
+          "historyIntervalMs": 45000,
+          "nodeOfflineTimeoutMs": 15000,
+          "latencyWarningMs": 120.0,
+          "packetLossCriticalPct": 5.0,
+          "powerWarningW": 1800.0,
+          "dailyKwhWarning": 12.0,
+          "tempMinC": 15.0,
+          "tempMaxC": 30.0,
+          "humidityMinPct": 30.0,
+          "humidityMaxPct": 75.0
+        },
+        "devices": {
+          "dev_router_01": {
+            "id": "dev_router_01",
+            "internalId": "INT-001",
+            "name": "Router Doméstico",
+            "ip": "192.168.1.1",
+            "mac": "AA:BB:CC:11:22:01",
+            "category": "router",
+            "recognitionStatus": "known",
+            "isOnline": true,
+            "isNew": false,
+            "firstSeenAt": 1764300000000,
+            "lastSeenAt": 1764300000000
+          },
+          "dev_pc_01": {
+            "id": "dev_pc_01",
+            "internalId": "INT-002",
+            "name": "Computadora Sala",
+            "ip": "192.168.1.10",
+            "mac": "AA:BB:CC:11:22:02",
+            "category": "computadora",
+            "recognitionStatus": "known",
+            "isOnline": true,
+            "isNew": false,
+            "firstSeenAt": 1764300000000,
+            "lastSeenAt": 1764300000000
+          },
+          "dev_tv_01": {
+            "id": "dev_tv_01",
+            "internalId": "INT-003",
+            "name": "Televisor Smart",
+            "ip": "192.168.1.15",
+            "mac": "AA:BB:CC:11:22:03",
+            "category": "televisor",
+            "recognitionStatus": "known",
+            "isOnline": true,
+            "isNew": false,
+            "firstSeenAt": 1764300000000,
+            "lastSeenAt": 1764300000000
+          },
+          "dev_phone_01": {
+            "id": "dev_phone_01",
+            "internalId": "INT-004",
+            "name": "Celular Familia",
+            "ip": "192.168.1.22",
+            "mac": "AA:BB:CC:11:22:04",
+            "category": "celular",
+            "recognitionStatus": "known",
+            "isOnline": true,
+            "isNew": false,
+            "firstSeenAt": 1764300000000,
+            "lastSeenAt": 1764300000000
+          }
+        },
+        "equipment": {
+          "router": {
+            "id": "router",
+            "name": "Router Wi-Fi",
+            "category": "router",
+            "confirmedState": "on",
+            "requestedState": "on",
+            "critical": true,
+            "voltageV": 220.0,
+            "currentA": 0.12,
+            "powerW": 26.4,
+            "energyKwh": 0.15,
+            "lastCommandId": "",
+            "updatedAt": 1764300000000
+          },
+          "computer": {
+            "id": "computer",
+            "name": "Computadora",
+            "category": "computadora",
+            "confirmedState": "on",
+            "requestedState": "on",
+            "critical": false,
+            "voltageV": 220.0,
+            "currentA": 0.65,
+            "powerW": 143.0,
+            "energyKwh": 0.50,
+            "lastCommandId": "",
+            "updatedAt": 1764300000000
+          },
+          "tv": {
+            "id": "tv",
+            "name": "Televisor",
+            "category": "televisor",
+            "confirmedState": "on",
+            "requestedState": "on",
+            "critical": false,
+            "voltageV": 220.0,
+            "currentA": 0.35,
+            "powerW": 77.0,
+            "energyKwh": 0.30,
+            "lastCommandId": "",
+            "updatedAt": 1764300000000
+          },
+          "fridge": {
+            "id": "fridge",
+            "name": "Refrigeradora",
+            "category": "otros",
+            "confirmedState": "on",
+            "requestedState": "on",
+            "critical": true,
+            "voltageV": 220.0,
+            "currentA": 0.70,
+            "powerW": 154.0,
+            "energyKwh": 0.90,
+            "lastCommandId": "",
+            "updatedAt": 1764300000000
+          }
+        },
+        "scenarios": {
+          "active": "normal",
+          "updatedAt": 1764300000000
+        }
+      }
+    }
+  }
+}

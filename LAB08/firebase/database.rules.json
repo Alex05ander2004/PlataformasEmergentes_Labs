@@ -1,0 +1,123 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "homeit": {
+      "homes": {
+        "home_demo": {
+          "members": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            "$uid": {
+              ".write": false
+            }
+          },
+          "configuration": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'admin'",
+            ".validate": "newData.hasChildren(['homeName', 'telemetryIntervalMs', 'commandPollIntervalMs', 'historyIntervalMs', 'nodeOfflineTimeoutMs', 'latencyWarningMs', 'packetLossCriticalPct', 'powerWarningW', 'dailyKwhWarning', 'tempMinC', 'tempMaxC', 'humidityMinPct', 'humidityMaxPct']) && newData.child('latencyWarningMs').isNumber() && newData.child('latencyWarningMs').val() > 0 && newData.child('packetLossCriticalPct').isNumber() && newData.child('packetLossCriticalPct').val() >= 0 && newData.child('packetLossCriticalPct').val() <= 100 && newData.child('powerWarningW').isNumber() && newData.child('powerWarningW').val() > 0"
+          },
+          "nodes": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            "energy": {
+              ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy'",
+              ".validate": "newData.hasChildren(['nodeId', 'online', 'version', 'lastHeartbeatAt']) && newData.child('nodeId').val() === 'energy' && newData.child('online').isBoolean() && newData.child('lastHeartbeatAt').isNumber()"
+            },
+            "gateway": {
+              ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway'",
+              ".validate": "newData.hasChildren(['nodeId', 'online', 'version', 'lastHeartbeatAt']) && newData.child('nodeId').val() === 'gateway' && newData.child('online').isBoolean() && newData.child('lastHeartbeatAt').isNumber()"
+            }
+          },
+          "devices": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            ".indexOn": ["recognitionStatus", "lastSeenAt", "category"],
+            "$deviceId": {
+              ".write": "auth != null && (root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'admin' || root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway')",
+              ".validate": "newData.hasChildren(['id', 'internalId', 'name', 'ip', 'mac', 'category', 'recognitionStatus', 'isOnline']) && newData.child('recognitionStatus').val().matches(/^(known|unknown)$/) && newData.child('category').val().matches(/^(celular|computadora|laptop|televisor|consola|router|otros)$/) && newData.child('isOnline').isBoolean()"
+            }
+          },
+          "equipment": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            "$equipmentId": {
+              ".write": "auth != null && (root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'admin' || root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy')",
+              ".validate": "newData.hasChildren(['id', 'name', 'confirmedState', 'requestedState', 'critical']) && newData.child('confirmedState').val().matches(/^(on|off|unknown)$/) && newData.child('requestedState').val().matches(/^(on|off|unknown)$/) && newData.child('critical').isBoolean()"
+            }
+          },
+          "telemetry": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            "current": {
+              "network": {
+                ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway'",
+                ".validate": "newData.hasChildren(['latencyMs', 'packetLossPct', 'quality', 'timestamp']) && newData.child('latencyMs').isNumber() && newData.child('latencyMs').val() >= 0 && newData.child('packetLossPct').isNumber() && newData.child('packetLossPct').val() >= 0 && newData.child('packetLossPct').val() <= 100 && newData.child('quality').val().matches(/^(good|fair|poor|disconnected)$/)"
+              },
+              "environment": {
+                ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway'",
+                ".validate": "newData.hasChildren(['temperatureC', 'humidityPct', 'status', 'timestamp']) && newData.child('temperatureC').isNumber() && newData.child('humidityPct').isNumber() && newData.child('humidityPct').val() >= 0 && newData.child('humidityPct').val() <= 100 && newData.child('status').val().matches(/^(normal|abnormal)$/)"
+              },
+              "energy": {
+                ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy'",
+                ".validate": "newData.hasChildren(['voltageV', 'totalCurrentA', 'totalPowerW', 'totalEnergyKwh', 'powerOutage', 'timestamp']) && newData.child('voltageV').isNumber() && newData.child('voltageV').val() >= 0 && newData.child('voltageV').val() <= 300 && newData.child('totalPowerW').isNumber() && newData.child('totalPowerW').val() >= 0 && newData.child('powerOutage').isBoolean()"
+              }
+            },
+            "history": {
+              "network": {
+                ".indexOn": ["timestamp"],
+                "$pushId": {
+                  ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway'",
+                  ".validate": "newData.hasChildren(['latencyMs', 'packetLossPct', 'quality', 'timestamp']) && newData.child('timestamp').isNumber()"
+                }
+              },
+              "environment": {
+                ".indexOn": ["timestamp"],
+                "$pushId": {
+                  ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway'",
+                  ".validate": "newData.hasChildren(['temperatureC', 'humidityPct', 'status', 'timestamp']) && newData.child('timestamp').isNumber()"
+                }
+              },
+              "energy": {
+                ".indexOn": ["timestamp"],
+                "$pushId": {
+                  ".write": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy'",
+                  ".validate": "newData.hasChildren(['voltageV', 'totalCurrentA', 'totalPowerW', 'totalEnergyKwh', 'timestamp']) && newData.child('timestamp').isNumber()"
+                }
+              }
+            }
+          },
+          "alerts": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            ".indexOn": ["createdAt", "status", "priority"],
+            "$alertId": {
+              ".write": "auth != null && (root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway' || root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy' || (root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'admin' && data.exists()))",
+              ".validate": "newData.hasChildren(['id', 'type', 'priority', 'source', 'description', 'recommendation', 'status', 'createdAt']) && newData.child('priority').val().matches(/^(info|warning|critical)$/) && newData.child('status').val().matches(/^(new|reviewed|resolved)$/)"
+            }
+          },
+          "commands": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            ".indexOn": ["createdAt", "status", "equipmentId"],
+            "$commandId": {
+              ".write": "auth != null && ((root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'admin' && !data.exists() && newData.child('status').val() === 'pending') || (root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy' && data.exists()))",
+              ".validate": "newData.hasChildren(['id', 'equipmentId', 'action', 'requestedBy', 'createdAt', 'expiresAt', 'status']) && newData.child('action').val().matches(/^(on|off)$/) && newData.child('status').val().matches(/^(pending|executed|rejected|expired)$/) && newData.child('equipmentId').val().matches(/^(router|computer|tv|fridge)$/)"
+            }
+          },
+          "pendingCommands": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            "$equipmentId": {
+              ".write": "auth != null && ((root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'admin' && !data.exists() && newData.exists()) || (root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy' && !newData.exists()))"
+            }
+          },
+          "events": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            ".indexOn": ["timestamp", "category"],
+            "$pushId": {
+              ".write": "auth != null && (root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'admin' || root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway' || root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy')",
+              ".validate": "newData.hasChildren(['category', 'title', 'description', 'source', 'timestamp']) && newData.child('timestamp').isNumber()"
+            }
+          },
+          "scenarios": {
+            ".read": "auth != null && root.child('homeit/homes/home_demo/members').child(auth.uid).exists()",
+            ".write": "auth != null && (root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'admin' || root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_gateway' || root.child('homeit/homes/home_demo/members').child(auth.uid).child('role').val() === 'node_energy')"
+          }
+        }
+      }
+    }
+  }
+}
