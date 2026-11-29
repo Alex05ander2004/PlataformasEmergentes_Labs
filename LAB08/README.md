@@ -50,26 +50,22 @@ LAB08/
 ├── android/            # Proyecto Android (applicationId: com.homeit.care)
 ├── lib/
 │   ├── main.dart
-│   ├── app/            # Configuración, tema y router
+│   ├── app/            # Configuración, tema Material 3 y GoRouter
 │   ├── core/           # Constantes, errores, servicios, utilidades y widgets base
 │   ├── features/       # dashboard, devices, network, energy, control, environment, alerts, history, settings
-│   └── shared/         # Modelos, providers y widgets compartidos
-├── test/               # Pruebas unitarias y de widgets
-├── integration_test/   # Pruebas de integración
-├── firmware/           # Nodos ESP32 (shared, energy_node, gateway_node)
-├── firebase/           # Reglas de seguridad y datos semilla
-├── docs/               # requirements, architecture, database, api, testing, PROGRESS.md
-├── AGENTS.md           # Reglas permanentes del proyecto
-├── README.md
+│   └── shared/         # Modelos tipados, providers Riverpod y repositorio Firebase
+├── test/               # Pruebas unitarias, de modelos y de widgets (fakes solo en test/)
+├── firmware/           # Nodos ESP32 (shared, energy_node, gateway_node) + pruebas Unity
+├── firebase/           # Reglas de seguridad (database.rules.json) y seed.json
+├── docs/               # requirements, architecture, database, api, testing, PROGRESS.md, PENDING_USER_ACTIONS.md
 └── pubspec.yaml
 ```
 
 ## Requisitos previos
 - **Flutter SDK** (`>= 3.47.x`) y **Dart SDK** (`>= 3.13.x`)
-- **Android SDK** con `cmdline-tools` y licencias aceptadas (`flutter doctor`)
-- **Git**
-- **PlatformIO** (para compilar y probar firmware de nodos ESP32 desde Fase 3)
-- **Wokwi** (simulación web o extensión IDE) y **Firebase** (plan Spark)
+- **Android SDK** con `cmdline-tools`, NDK `28.2.13676358` y licencias aceptadas (`flutter doctor`)
+- **Git** y **Python + PlatformIO** (para compilar y probar firmware ESP32)
+- **Wokwi** y **Firebase** (plan Spark)
 
 ## Instalación y verificación desde un clon limpio
 
@@ -85,17 +81,23 @@ flutter test
 flutter build apk --debug
 ```
 
-## Ejecución en dispositivo Android
-Con un teléfono Android conectado por USB (depuración USB habilitada):
-
+Para compilar y probar el firmware ESP32:
 ```powershell
-cd LAB08
-flutter devices
-flutter run
+cd LAB08/firmware/energy_node
+pio test -e native
+pio run -e esp32dev
+
+cd ../gateway_node
+pio run -e esp32dev
 ```
 
-## Configuración de Firebase y Wokwi
-*(Se documentará en detalle en las Fases 2 y 3 junto con `docs/api/communication-contracts.md` y `firebase/database.rules.json`.)*
+## Configuración de Firebase, Wokwi y pruebas en celular
+Sigue la guía paso a paso en [docs/PENDING_USER_ACTIONS.md](docs/PENDING_USER_ACTIONS.md). Sin credenciales de Firebase, la app compila y muestra claramente el estado **"Firebase sin configurar"**.
+
+Para la demostración final en dispositivo Android físico:
+1. Conectar el celular Android por USB (depuración USB habilitada).
+2. Ejecutar `flutter devices` y `flutter run` dentro de `LAB08/`.
+3. Ejecutar los 10 escenarios reproducibles de [docs/testing/scenarios.md](docs/testing/scenarios.md).
 
 ## Limitaciones de la primera versión
 - Simulación lógica y electrónica exclusivamente en Wokwi; sin hardware físico.
