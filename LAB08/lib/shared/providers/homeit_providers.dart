@@ -9,16 +9,15 @@ import 'package:care/shared/models/home_configuration.dart';
 import 'package:care/shared/models/home_device.dart';
 import 'package:care/shared/models/network_metrics.dart';
 import 'package:care/shared/models/node_status.dart';
-import 'package:care/shared/repositories/firebase_homeit_repository.dart';
+import 'package:care/shared/repositories/api_homeit_repository.dart';
 import 'package:care/shared/repositories/homeit_repository.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Holds the result of Firebase initialization at startup.
+/// Holds the result of backend initialization at startup.
 final firebaseBootstrapProvider = Provider<FirebaseBootstrapState>((ref) {
   return const FirebaseBootstrapState(
     isConfigured: false,
-    statusLabel: 'Firebase sin configurar',
+    statusLabel: 'Backend sin configurar',
   );
 });
 
@@ -29,13 +28,21 @@ final localNotificationServiceProvider = Provider<LocalNotificationService>((
   return LocalNotificationService();
 });
 
-/// Provides [HomeItRepository] when Firebase is configured, or `null` otherwise.
+/// Provides [HomeItRepository] when the backend is configured, or `null` otherwise.
 final homeItRepositoryProvider = Provider<HomeItRepository?>((ref) {
   final bootstrap = ref.watch(firebaseBootstrapProvider);
-  if (!bootstrap.isConfigured) {
+  if (!bootstrap.isConfigured ||
+      bootstrap.apiBaseUrl == null ||
+      bootstrap.accessToken == null) {
     return null;
   }
-  return FirebaseHomeItRepository(FirebaseDatabase.instance);
+  final repo = ApiHomeItRepository(
+    apiBaseUrl: bootstrap.apiBaseUrl!,
+    accessToken: bootstrap.accessToken!,
+    homeId: bootstrap.homeId,
+  );
+  ref.onDispose(repo.dispose);
+  return repo;
 });
 
 /// Visual preference for theme mode (RFF-032).

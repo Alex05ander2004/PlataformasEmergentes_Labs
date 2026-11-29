@@ -40,8 +40,8 @@ class FirebaseConfigBanner extends ConsumerWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Agrega google-services.json para conectar la app a Firebase Realtime Database. '
-                  'Consulta docs/PENDING_USER_ACTIONS.md para los pasos exactos.',
+                  'Configura --dart-define=API_BASE_URL=https://tu-dominio.com para conectar la app '
+                  'al backend HomeIT Care (PostgreSQL + WebSockets).',
                   style: Theme.of(context).textTheme.bodyMedium
                       ?.copyWith(color: AppTheme.textPrimary),
                 ),

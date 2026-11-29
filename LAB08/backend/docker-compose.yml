@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-homeit_care}
+      POSTGRES_USER: ${POSTGRES_USER:-homeit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_postgres_2026}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-homeit} -d ${POSTGRES_DB:-homeit_care}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+      DATABASE_URL: postgres://${POSTGRES_USER:-homeit}:${POSTGRES_PASSWORD:-change_me_postgres_2026}@postgres:5432/${POSTGRES_DB:-homeit_care}
+      JWT_SECRET: ${JWT_SECRET:-change_me_super_secret_jwt_key_32_chars_min}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      DEFAULT_HOME_ID: ${DEFAULT_HOME_ID:-home_demo}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      APP_CLIENT_KEY: ${APP_CLIENT_KEY:-homeit-demo-client-key}
+      HISTORY_RETENTION_LIMIT: ${HISTORY_RETENTION_LIMIT:-500}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@homeit.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-AdminHomeIT2026!}
+      SEED_ENERGY_EMAIL: ${SEED_ENERGY_EMAIL:-node-energy@homeit.local}
+      SEED_ENERGY_PASSWORD: ${SEED_ENERGY_PASSWORD:-EnergyNode2026!}
+      SEED_GATEWAY_EMAIL: ${SEED_GATEWAY_EMAIL:-node-gateway@homeit.local}
+      SEED_GATEWAY_PASSWORD: ${SEED_GATEWAY_PASSWORD:-GatewayNode2026!}
+    expose:
+      - "3000"
+
+volumes:
+  postgres_data:

@@ -6,12 +6,25 @@
 
 #include <HTTPClient.h>
 #include <WiFi.h>
+#include <WiFiClient.h>
 #include <WiFiClientSecure.h>
 
 namespace homeit {
 
 FirebaseRestClient::FirebaseRestClient(const char* host, const char* apiKey, const char* homeId)
     : _host(host), _apiKey(apiKey), _homeId(homeId) {}
+
+static String normalizeBaseUrl(const char* host) {
+  String base(host);
+  base.trim();
+  while (base.endsWith("/")) {
+    base.remove(base.length() - 1);
+  }
+  if (!base.startsWith("http://") && !base.startsWith("https://")) {
+    base = String("https://") + base;
+  }
+  return base;
+}
 
 bool FirebaseRestClient::ensureWifiConnected(const char* ssid, const char* password) {
   if (WiFi.status() == WL_CONNECTED) return true;
@@ -34,20 +47,35 @@ bool FirebaseRestClient::ensureAuthenticated(const char* email, const char* pass
     return false;
   }
 
-  WiFiClientSecure client;
-  client.setCACert(FIREBASE_ROOT_CA);
+  String url = normalizeBaseUrl(_host) + "/api/v1/auth/login";
+  bool isHttps = url.startsWith("https://");
 
-  HTTPClient http;
-  String url = String("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=") + _apiKey;
-  if (!http.begin(client, url)) return false;
-
-  http.addHeader("Content-Type", "application/json");
   JsonDocument req;
   req["email"] = email;
   req["password"] = password;
-  req["returnSecureToken"] = true;
   String body;
   serializeJson(req, body);
+
+  HTTPClient http;
+  WiFiClient plainClient;
+  WiFiClientSecure secureClient;
+  bool begun = false;
+
+  if (isHttps) {
+#ifdef BACKEND_ALLOW_INSECURE_TLS
+    secureClient.setInsecure();
+#else
+    secureClient.setCACert(BACKEND_ROOT_CA);
+#endif
+    begun = http.begin(secureClient, url);
+  } else {
+    begun = http.begin(plainClient, url);
+  }
+
+  if (!begun) return false;
+
+  http.setTimeout(6000);
+  http.addHeader("Content-Type", "application/json");
 
   uint32_t t0 = millis();
   int code = http.POST(body);
@@ -58,8 +86,8 @@ bool FirebaseRestClient::ensureAuthenticated(const char* email, const char* pass
     http.end();
     JsonDocument doc;
     if (deserializeJson(doc, resp) == DeserializationError::Ok) {
-      _idToken = doc["idToken"].as<String>();
-      _uid = doc["localId"].as<String>();
+      _idToken = doc["token"].as<String>();
+      _uid = doc["uid"].as<String>();
       long expiresSec = doc["expiresIn"] | 3600;
       _tokenExpiresInMs = static_cast<uint32_t>(expiresSec > 300 ? (expiresSec - 300) * 1000UL : 300000UL);
       _tokenObtainedMs = millis();
@@ -77,11 +105,7 @@ bool FirebaseRestClient::ensureAuthenticated(const char* email, const char* pass
 }
 
 String FirebaseRestClient::buildDbUrl(const String& relativePath) const {
-  String url = String("https://") + _host + "/homeit/homes/" + _homeId + "/" + relativePath + ".json";
-  if (!_idToken.isEmpty()) {
-    url += "?auth=" + _idToken;
-  }
-  return url;
+  return normalizeBaseUrl(_host) + "/api/v1/homes/" + _homeId + "/" + relativePath;
 }
 
 bool FirebaseRestClient::sendRequest(const char* method, const String& url, const String& payload,
@@ -90,15 +114,31 @@ bool FirebaseRestClient::sendRequest(const char* method, const String& url, cons
     httpCodeOut = -1;
     return false;
   }
-  WiFiClientSecure client;
-  client.setCACert(FIREBASE_ROOT_CA);
 
+  bool isHttps = url.startsWith("https://");
   HTTPClient http;
-  if (!http.begin(client, url)) {
+  WiFiClient plainClient;
+  WiFiClientSecure secureClient;
+  bool begun = false;
+
+  if (isHttps) {
+#ifdef BACKEND_ALLOW_INSECURE_TLS
+    secureClient.setInsecure();
+#else
+    secureClient.setCACert(BACKEND_ROOT_CA);
+#endif
+    begun = http.begin(secureClient, url);
+  } else {
+    begun = http.begin(plainClient, url);
+  }
+
+  if (!begun) {
     httpCodeOut = -2;
     return false;
   }
+
   http.setTimeout(6000);
+  http.addHeader("Authorization", String("Bearer ") + _idToken);
   if (payload.length() > 0) {
     http.addHeader("Content-Type", "application/json");
   }
