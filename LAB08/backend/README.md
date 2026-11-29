@@ -10,7 +10,10 @@ Servicio de backend propio que reemplaza completamente a Firebase Auth y Firebas
    - **Service Name:** `api`
    - **Container Port:** `3000`
    - **HTTPS:** activado (Let's Encrypt)
-4. Despliega y verifica `https://iot.tudominio.com/health`.
+4. Despliega y verifica:
+   - Healthcheck: `https://iot.tudominio.com/health`
+   - **Swagger UI (documentación interactiva):** `https://iot.tudominio.com/docs`
+   - **OpenAPI JSON:** `https://iot.tudominio.com/docs/json`
    - Fastify ya tiene `trustProxy: true` habilitado para Traefik/Dokploy y soporta WebSockets (`wss://iot.tudominio.com/ws`).
 
 ## Conexión desde la App Flutter (`LAB08/`)

@@ -4,7 +4,7 @@ import type { HomeStore } from '../db/store.js';
 import type { RealtimeHub } from '../realtime/hub.js';
 
 export function registerWsRoute(app: FastifyInstance, store: HomeStore, hub: RealtimeHub) {
-  app.get('/ws', { websocket: true }, async (socket, req) => {
+  app.get('/ws', { websocket: true, schema: { hide: true } }, async (socket, req) => {
     const q = req.query as { token?: string; homeId?: string };
     const authHeader = req.headers.authorization;
     const bearer = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
