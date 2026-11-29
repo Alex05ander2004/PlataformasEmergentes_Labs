@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "author": "HomeIT Care Team",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -100, "left": -180, "attrs": { "temperature": "23.5", "humidity": "52" } },
+    { "type": "wokwi-pushbutton", "id": "btn_unknown", "top": 40, "left": 220, "attrs": { "color": "yellow", "label": "Disp. Desconocido" } },
+    { "type": "wokwi-pushbutton", "id": "btn_degraded", "top": 140, "left": 220, "attrs": { "color": "red", "label": "Red Degradada" } },
+    { "type": "wokwi-led", "id": "led_status", "top": 220, "left": 220, "attrs": { "color": "green" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:15", "green", [] ],
+    [ "btn_unknown:1.l", "esp:25", "yellow", [] ],
+    [ "btn_unknown:2.l", "esp:GND.2", "black", [] ],
+    [ "btn_degraded:1.l", "esp:26", "red", [] ],
+    [ "btn_degraded:2.l", "esp:GND.2", "black", [] ],
+    [ "led_status:A", "esp:2", "green", [] ],
+    [ "led_status:C", "esp:GND.2", "black", [] ]
+  ]
+}
