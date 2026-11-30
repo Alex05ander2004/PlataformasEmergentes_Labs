@@ -125,13 +125,7 @@ class EnergyScreen extends ConsumerWidget {
                             value: '${energy.voltageV.toStringAsFixed(1)} V',
                             icon: Icons.electric_meter_outlined,
                             accentColor: AppTheme.primary,
-                            trailing: isStale
-                                ? const StatusIndicator(
-                                    label: 'Sin actualizar',
-                                    level: SemanticStatusLevel.offline,
-                                    compact: true,
-                                  )
-                                : null,
+                            subtitle: isStale ? 'Sin actualizar' : null,
                           ),
                         ),
                         const SizedBox(width: 12),

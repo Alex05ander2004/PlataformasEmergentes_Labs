@@ -80,6 +80,7 @@ bool FirebaseRestClient::ensureAuthenticated(const char* email, const char* pass
   uint32_t t0 = millis();
   int code = http.POST(body);
   _lastLatencyMs = millis() - t0;
+  Serial.printf("[AUTH] %d en %lu ms\n", code, static_cast<unsigned long>(_lastLatencyMs));
 
   if (code == 200) {
     String resp = http.getString();
@@ -116,9 +117,12 @@ bool FirebaseRestClient::sendRequest(const char* method, const String& url, cons
   }
 
   bool isHttps = url.startsWith("https://");
-  HTTPClient http;
-  WiFiClient plainClient;
-  WiFiClientSecure secureClient;
+
+  // Se conservan entre llamadas para reutilizar la conexion (keep-alive)
+  // y no repetir la negociacion TLS en cada peticion.
+  static WiFiClient plainClient;
+  static WiFiClientSecure secureClient;
+  static HTTPClient http;
   bool begun = false;
 
   if (isHttps) {
@@ -137,6 +141,7 @@ bool FirebaseRestClient::sendRequest(const char* method, const String& url, cons
     return false;
   }
 
+  http.setReuse(true);
   http.setTimeout(6000);
   http.addHeader("Authorization", String("Bearer ") + _idToken);
   if (payload.length() > 0) {
@@ -150,6 +155,15 @@ bool FirebaseRestClient::sendRequest(const char* method, const String& url, cons
     responseOut = http.getString();
   }
   http.end();
+
+  // Ante un fallo de conexion, se descarta para abrir una nueva
+  if (httpCodeOut < 0) {
+    secureClient.stop();
+    plainClient.stop();
+  }
+
+  Serial.printf("[HTTP] %s %d en %lu ms\n", method, httpCodeOut,
+                static_cast<unsigned long>(_lastLatencyMs));
 
   if (httpCodeOut == 401) {
     _idToken = ""; // Forzar renovación en el siguiente ciclo

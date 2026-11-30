@@ -119,8 +119,8 @@ void pollPendingCommands() {
     input.commandId = pendingDoc["commandId"] | "";
     input.equipmentKey = EQ_KEYS[i];
     input.action = pendingDoc["action"] | "";
-    input.createdAtMs = pendingDoc["createdAt"] | 0;
-    input.expiresAtMs = pendingDoc["expiresAt"] | 0;
+    input.createdAtMs = pendingDoc["createdAt"] | static_cast<int64_t>(0);
+    input.expiresAtMs = pendingDoc["expiresAt"] | static_cast<int64_t>(0);
 
     // Usamos millis() solo si no hay reloj absoluto; si expiresAt > 1e12,
     // comparamos validez relativa contra createdAt para no rechazar falsamente.
@@ -258,11 +258,6 @@ void loop() {
     if (fb.ensureAuthenticated(NODE_EMAIL, NODE_PASSWORD)) {
       recoverInitialEnergyFromFirebase();
 
-      if (now - lastCmdPollMs >= 2000) {
-        lastCmdPollMs = now;
-        pollPendingCommands();
-      }
-
       if (now - lastTelemetryMs >= 3000) {
         lastTelemetryMs = now;
         double totalKwh = energyKwh[0] + energyKwh[1] + energyKwh[2] + energyKwh[3];
@@ -284,7 +279,9 @@ void loop() {
 
         int code = 0;
         String resp;
+        Serial.println("[TEL] enviando");
         fb.putJson("telemetry/current/energy", doc, code, resp);
+        Serial.printf("[TEL] %d %s\n", code, resp.substring(0, 200).c_str());
 
         if (!currentOutage && totalPowerW > powerWarningW) {
           publishAlert("ep_high_power_total", "high_consumption", "warning", "home",
@@ -319,6 +316,14 @@ void loop() {
         int code = 0;
         String resp;
         fb.putJson("nodes/energy", hb, code, resp);
+      }
+
+      // Comandos al final para que no retrasen el primer envio de datos
+      if (millis() - lastCmdPollMs >= 5000) {
+        Serial.println("[CMD] inicio");
+        pollPendingCommands();
+        lastCmdPollMs = millis();
+        Serial.println("[CMD] fin");
       }
     }
   }

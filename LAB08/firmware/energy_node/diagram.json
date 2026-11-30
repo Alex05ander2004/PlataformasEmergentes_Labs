@@ -4,20 +4,67 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "pot_v", "top": -140, "left": -220, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "pot_r", "top": -40, "left": -220, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "pot_c", "top": 60, "left": -220, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "pot_t", "top": 160, "left": -220, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "pot_f", "top": 260, "left": -220, "attrs": {} },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_v",
+      "top": -152.6,
+      "left": -222.1,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_r",
+      "top": -39.7,
+      "left": -221,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_c",
+      "top": 56.3,
+      "left": -221,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_t",
+      "top": 161.9,
+      "left": -221,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_f",
+      "top": 257.9,
+      "left": -221,
+      "rotate": 270,
+      "attrs": {}
+    },
     { "type": "wokwi-relay-module", "id": "rel_r", "top": -120, "left": 240, "attrs": {} },
     { "type": "wokwi-relay-module", "id": "rel_c", "top": -20, "left": 240, "attrs": {} },
     { "type": "wokwi-relay-module", "id": "rel_t", "top": 80, "left": 240, "attrs": {} },
     { "type": "wokwi-relay-module", "id": "rel_f", "top": 180, "left": 240, "attrs": {} },
-    { "type": "wokwi-led", "id": "led_r", "top": -120, "left": 380, "attrs": { "color": "green" } },
+    {
+      "type": "wokwi-led",
+      "id": "led_r",
+      "top": -120,
+      "left": 380,
+      "attrs": { "color": "green" }
+    },
     { "type": "wokwi-led", "id": "led_c", "top": -20, "left": 380, "attrs": { "color": "blue" } },
     { "type": "wokwi-led", "id": "led_t", "top": 80, "left": 380, "attrs": { "color": "yellow" } },
     { "type": "wokwi-led", "id": "led_f", "top": 180, "left": 380, "attrs": { "color": "cyan" } },
-    { "type": "wokwi-pushbutton", "id": "btn_outage", "top": 260, "left": 240, "attrs": { "color": "red", "label": "Apagon" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_outage",
+      "top": 260,
+      "left": 240,
+      "attrs": { "color": "red", "label": "Apagon" }
+    },
     { "type": "wokwi-buzzer", "id": "bz1", "top": 260, "left": 360, "attrs": { "volume": "0.5" } }
   ],
   "connections": [
@@ -37,7 +84,7 @@
     [ "pot_t:SIG", "esp:35", "yellow", [] ],
     [ "pot_f:VCC", "esp:3V3", "red", [] ],
     [ "pot_f:GND", "esp:GND.1", "black", [] ],
-    [ "pot_f:SIG", "esp:36", "purple", [] ],
+    [ "pot_f:SIG", "esp:VP", "purple", [] ],
     [ "rel_r:VCC", "esp:5V", "red", [] ],
     [ "rel_r:GND", "esp:GND.2", "black", [] ],
     [ "rel_r:IN", "esp:16", "green", [] ],
@@ -62,5 +109,6 @@
     [ "btn_outage:2.l", "esp:GND.2", "black", [] ],
     [ "bz1:1", "esp:26", "red", [] ],
     [ "bz1:2", "esp:GND.2", "black", [] ]
-  ]
+  ],
+  "dependencies": {}
 }
